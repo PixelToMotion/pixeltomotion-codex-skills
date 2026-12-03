@@ -50,6 +50,11 @@ pixeltomotion-codex-skills/
 
 下载或克隆本仓库后，将需要的**完整技能文件夹**复制到当前 Codex 环境支持的技能目录。不要只复制 `SKILL.md`。
 
+```bash
+git clone https://github.com/PixelToMotion/pixeltomotion-codex-skills.git
+cd pixeltomotion-codex-skills
+```
+
 以下示例在仓库根目录执行。若配置了 `CODEX_HOME`，使用其下的 `skills/`；否则使用用户目录下的 `.codex/skills/`。已有同名技能时先比较版本并保留本地修改。
 
 ### Linux / macOS

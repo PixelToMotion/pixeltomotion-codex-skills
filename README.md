@@ -27,6 +27,8 @@ GitHub 保存可复用的工具与 skills，公众号记录项目如何一步步
 
 主流程还包含[铜皮 DFM、安装孔与紧固件禁布、工厂 CAM 核对](pixeltomotion-board-design-flow/references/copper-dfm-and-mounting-keepouts.md)：检查实际铺铜中的微缝、细铜与窄颈，分别核对孔壁间距和螺钉/垫片/垫柱接触范围，并对照原始网络检查生产文件中的连接变化。文中的数值示例不作为其他项目的默认制造规则。
 
+需要板卡审查或投板判断时，可使用[kicad-happy 与人工联合审查流程](pixeltomotion-board-design-flow/references/kicad-happy-system-review.md)：复核自动分析候选，检查核心板/底板的实际路径、电平、供电、启动模式及装配条件，并给出对应原型目标的明确建议。未安装分析器时说明检查方式与覆盖限制；静态检查和名义匹配不等于首板实测通过。
+
 ## 目录
 
 ```text
@@ -41,6 +43,7 @@ pixeltomotion-codex-skills/
 │   │   ├── copper-dfm-and-mounting-keepouts.md
 │   │   ├── workflow-gates.md
 │   │   ├── engineering-review-checklists.md
+│   │   ├── kicad-happy-system-review.md
 │   │   ├── artifact-schemas.md
 │   │   └── manual-eda-collaboration.md
 │   └── scripts/

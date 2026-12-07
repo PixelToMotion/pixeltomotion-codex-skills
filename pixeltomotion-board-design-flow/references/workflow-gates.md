@@ -130,6 +130,8 @@ Placeholder widths are allowed for space planning only. Recalculate after any st
 
 Separate manufacturing-data readiness, factory preflight, authorized engineering-sample risk acceptance, order placement, and formal production release. No first-board measurements is expected before a prototype order; it is not a reason to prohibit all prototypes or to claim their performance in advance. Apply the project’s defined release authority and risk-proportionate evidence rather than requiring every possible analysis.
 
+For a requested review, use [kicad-happy-system-review.md](kicad-happy-system-review.md): validate automated candidates, review paired core/carrier paths and power/boot modes, and state an explicit prototype recommendation. Close repaired blockers against the actual final revision; do not carry stale issues forward or infer hardware success from nominal matching/zero DRC.
+
 Archive:
 
 - selected order stack and impedance calculator output;

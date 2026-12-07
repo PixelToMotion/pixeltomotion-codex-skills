@@ -1,5 +1,7 @@
 # Engineering Review Checklists
 
+For kicad-happy-assisted audits, core/carrier joint review, or fabrication/first-board decisions, also read [kicad-happy-system-review.md](kicad-happy-system-review.md). It defines analyzer validation, cross-board timing/power/mode checks and a concrete prototype decision; these lists alone are not a report or a release verdict.
+
 ## Contents
 
 1. Universal

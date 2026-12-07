@@ -13,6 +13,7 @@ Before the first load/save of a new copy, place approved `.kicad_pro` and `.kica
 - Respect locked components/modules/outline, permitted movable peripherals and current user authorization. An intermediate layout review need not be a permission stop when implementation is already authorized.
 - Find real copper pad overhang, cross-footprint collisions, drill/annulus problems and unreachable escapes. Pad bounding boxes are candidate filters; rotation and nonrectangular shapes need actual native geometry. Intentional edge-launch pads/overhang must match the exact vendor construction and factory process, not be presumed wrong or to require edge plating.
 - Same-net multiple zones may be intentional. Review net/layer, priority, boundaries, keepouts, thermal settings and actual filled polygons before modifying any zone. Never enforce “one zone per net/layer” by deleting extras.
+- Check refilled copper for same-net microgaps, slivers and narrow necks, and reserve complete screw/washer/standoff envelopes around mounting holes before routing. Drill-only clearance and a hole-only footprint are insufficient; use [copper-dfm-and-mounting-keepouts.md](copper-dfm-and-mounting-keepouts.md) for classification, keepout construction and project-specific examples.
 - Ground/power unconnected groups are real electrical work. Refill may reveal islands or displaced Pad connections; neither plane net names nor a large polygon prove closure.
 - Plan dense-BGA fanout, memory, differential/clock routes, power/return topology and via access before general routing. Move only authorized objects; do not use force-directed placement over a preserved reference module.
 
@@ -61,6 +62,7 @@ At interface completion/merge, under verified project rules:
 3. Check old and new pad-component groups, widths over the real path, protected material and power islands. Count raw unconnected findings and independent remaining joins separately.
 4. Trace endpoint paths for timing/return/impedance review. Whole-net inventory length is not endpoint length or skew.
 5. Compare schematic-to-PCB physical identity, accepted changes, DNP and required exports.
+6. Check exported copper microgaps/neck dispositions and all mounting hardware keepouts against actual geometry; confirm copper retreat has not split a PDN or reference plane. Keep these separate from zero unconnected and ordinary copper clearance.
 
 A suspicious zone-origin coordinate or adjacent dense pads is a diagnostic clue, not a false-positive verdict. Refill and reproduce natively with the correct rules; compare vendor geometry and factory capability. Do not exempt or lower clearance to hide an unexplained result. Genuine inherited findings need disposition even when the candidate introduces none.
 

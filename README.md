@@ -25,6 +25,8 @@ GitHub 保存可复用的工具与 skills，公众号记录项目如何一步步
 
 主流程在需要美化原理图时调用独立的可读性技能；只做原理图整理时，可以直接使用后者。主流程说明以英文为主，可读性技能说明以中文为主。
 
+主流程还包含[铜皮 DFM、安装孔与紧固件禁布、工厂 CAM 核对](pixeltomotion-board-design-flow/references/copper-dfm-and-mounting-keepouts.md)：检查实际铺铜中的微缝、细铜与窄颈，分别核对孔壁间距和螺钉/垫片/垫柱接触范围，并对照原始网络检查生产文件中的连接变化。文中的数值示例不作为其他项目的默认制造规则。
+
 ## 目录
 
 ```text
@@ -36,6 +38,7 @@ pixeltomotion-codex-skills/
 │   ├── references/
 │   │   ├── ai-complex-board-playbook.md
 │   │   ├── pcb-layout-routing-convergence.md
+│   │   ├── copper-dfm-and-mounting-keepouts.md
 │   │   ├── workflow-gates.md
 │   │   ├── engineering-review-checklists.md
 │   │   ├── artifact-schemas.md

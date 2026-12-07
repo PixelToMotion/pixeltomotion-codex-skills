@@ -84,12 +84,15 @@
 - Multiple-connector alignment, coplanarity, board warp, insertion force, stiffeners and standoffs.
 - Current per contact is derated and verified by voltage-drop/temperature tests.
 - Card, heatsink, optics, cables, enclosures and service access pass simultaneous 3D envelope review.
+- Drill/cutting clearance on every copper layer and the larger screw/head/washer/nut/standoff envelope on each contact face are checked separately against copper and component edges. Do not count solder mask or a hole-only footprint as a fastener keepout; see [copper-dfm-and-mounting-keepouts.md](copper-dfm-and-mounting-keepouts.md).
 
 ## Fabrication and bring-up
 
 - Stackup, impedance coupon, copper/finish, via/plug/fill, fine-pitch assembly and DFM are order-specific.
 - ERC/DRC warnings are dispositioned; exported netlists match controlled cross-board contracts.
 - BOM/CPL/polarity/assembly drawings and test fixtures are ready.
+- Refilled copper and final Gerbers have explicit microgap/sliver/neck dispositions: same-net intended joins merged, distinct nets and functional slots/thermals preserved, PDN/reference connectivity retained. Native zero unconnected alone does not close this check.
+- Received CAM changes are aligned and checked against original pad/barrel network partitions and drill/outline identities; factory etch/tool compensation is separated from circuit edits. Follow the [copper DFM and CAM reference](copper-dfm-and-mounting-keepouts.md), including numeric/parser false-positive checks.
 - Bring-up uses current limit, staged population/cards, safe probes and known-good recovery paths.
 - Every prototype result records setup and maps back to a requirement; passing smoke test is not product validation.
 

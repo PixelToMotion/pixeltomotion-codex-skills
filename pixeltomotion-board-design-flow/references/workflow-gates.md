@@ -116,13 +116,13 @@ Release the affected interface into dependent routing when its electrical identi
 
 Progress in this order:
 
-1. Lock board outline, connector/hole coordinates, mating views, and keepouts.
+1. Lock board outline, connector/hole coordinates, mating views, and keepouts. Reserve complete fastener contact/access envelopes separately from drill clearance before nearby routing; dimensions and margins must be explicit.
 2. Obtain exact order stackup, copper, dielectric, Dk/Df, impedance structures, minimum features, via options, surface finish, and assembly limits.
 3. Place critical topology: memory, clocks, references, switch-mode loops, analog front ends, high-speed connectors, and protection.
 4. Establish timing/length constraints from budgets, not aesthetic equality.
 5. Route return paths and reference transitions with signals.
 6. Review PDN, current density, copper neck-downs, thermal paths, crosstalk, ESD discharge paths, and test access.
-7. Run DRC, DFM, 3D/envelope, and exported-netlist comparison.
+7. Run DRC, DFM, 3D/envelope, and exported-netlist comparison. Inspect actual filled copper and exported Gerbers for microgaps/slivers/necks; use [copper-dfm-and-mounting-keepouts.md](copper-dfm-and-mounting-keepouts.md) rather than treating zero unconnected or hole-only clearance as sufficient.
 
 Placeholder widths are allowed for space planning only. Recalculate after any stackup change. Preserve applicable mature reference modules instead of rebuilding them to an obsolete project baseline. Use the actual project rules and native pad groups; see the complex-board playbook for protected material and merge checks.
 
@@ -139,6 +139,8 @@ Archive:
 - BOM with approved substitutes, lifecycle and availability;
 - centroid/CPL and polarity/Pin 1 assembly review;
 - 1:1 connector overlay, 3D envelope, mating-sample plan;
+- all-layer filled-copper microgap/neck dispositions and mounting fastener envelope evidence;
+- when factory CAM changes are received, sent-versus-production alignment and independent original-netlist pad/barrel connectivity comparison, with compensation distinguished from circuit changes;
 - SI/PI/thermal analyses required by project risk;
 - signed release checklist.
 

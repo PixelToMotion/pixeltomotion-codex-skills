@@ -19,6 +19,8 @@ Derive minimum gap, neck and connection widths from the approved project rules, 
 
 Do not apply unconditional physical-clearance rules across legitimate overlapping same-net joins, globally expand every zone, merge all ground names, or delete all small ground islands. These shortcuts can break connectivity, thermal assembly behavior, intentional ground separation or high-speed references. Dense preserved modules may require documented local exceptions rather than an unauthorized rule or footprint change.
 
+Check every newly added via against the actual SMD copper, drill and paste shapes on both faces, including same-net ground pads and large capacitor pads. A fixed offset from a pad center does not establish that the hole is outside the pad; native same-net DRC may remain clean. If the selected process does not support the resulting via-in-pad construction, move the board-level via and its branch outside the pad, then recheck connectivity and clearance. Keeping a source footprint unchanged does not validate vias added beside it.
+
 Record each candidate's layer, coordinates, nets, measured gap/neck, intended function and disposition. Use a meaningful batch to refill and run native checks, compare original pad groups and PDN continuity, and inspect the resulting Gerbers. If high-speed geometry/reference material changed, recheck the affected real endpoint paths, barrel transitions and timing/impedance budget.
 
 ## Mounting holes: drill envelope and hardware envelope

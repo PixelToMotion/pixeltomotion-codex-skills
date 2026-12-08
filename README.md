@@ -29,6 +29,8 @@ GitHub 保存可复用的工具与 skills，公众号记录项目如何一步步
 
 需要板卡审查或投板判断时，可使用[kicad-happy 与人工联合审查流程](pixeltomotion-board-design-flow/references/kicad-happy-system-review.md)：复核自动分析候选，检查核心板/底板的实际路径、电平、供电、启动模式及装配条件，并给出对应原型目标的明确建议。未安装分析器时说明检查方式与覆盖限制；静态检查和名义匹配不等于首板实测通过。
 
+规划开发/调试底板时，先核对[整机操作与装配流程](pixeltomotion-board-design-flow/references/debug-carrier-operability.md)，覆盖开关机、复位恢复、指示与探测点、电源预算和工厂焊接范围。选料及下单前还应进行[批量物料比价](pixeltomotion-board-design-flow/references/workflow-gates.md#part-cost-review)和[制造工艺费用复核](pixeltomotion-board-design-flow/references/workflow-gates.md#fabrication-fee-review)，结合真实焊盘、电气余量及对应批次报价判断可省项目。
+
 ## 目录
 
 ```text
@@ -39,6 +41,7 @@ pixeltomotion-codex-skills/
 │   ├── agents/openai.yaml
 │   ├── references/
 │   │   ├── ai-complex-board-playbook.md
+│   │   ├── debug-carrier-operability.md
 │   │   ├── pcb-layout-routing-convergence.md
 │   │   ├── copper-dfm-and-mounting-keepouts.md
 │   │   ├── workflow-gates.md

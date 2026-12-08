@@ -40,6 +40,7 @@ For kicad-happy-assisted audits, core/carrier joint review, or fabrication/first
 
 ## Power/reset/clock
 
+- For development/debug carriers, check [operability](debug-carrier-operability.md): user-approved source and total budget, accessible power switch/reset, power-state interlocks, visible status and rail/GND probing. Distinguish supply recommendations and device ratings from measured consumption.
 - Typical/max rail budget includes simultaneous modes, startup, peripherals and margins justified by requirements.
 - Regulator VIN/VOUT/current/thermal/loop/inductor/MLCC effective capacitance/transient/ripple are checked.
 - Sequence covers valid startup, brownout, controlled shutdown and abrupt input loss.
@@ -93,6 +94,7 @@ For kicad-happy-assisted audits, core/carrier joint review, or fabrication/first
 - Stackup, impedance coupon, copper/finish, via/plug/fill, fine-pitch assembly and DFM are order-specific.
 - ERC/DRC warnings are dispositioned; exported netlists match controlled cross-board contracts.
 - BOM/CPL/polarity/assembly drawings and test fixtures are ready.
+- Factory-soldered THT parts have procurement and insertion-position/side/orientation records; do not drop them as manual assembly when the user ordered complete assembly. Bare-board and assembled quantities are explicit.
 - Refilled copper and final Gerbers have explicit microgap/sliver/neck dispositions: same-net intended joins merged, distinct nets and functional slots/thermals preserved, PDN/reference connectivity retained. Native zero unconnected alone does not close this check.
 - Received CAM changes are aligned and checked against original pad/barrel network partitions and drill/outline identities; factory etch/tool compensation is separated from circuit edits. Follow the [copper DFM and CAM reference](copper-dfm-and-mounting-keepouts.md), including numeric/parser false-positive checks.
 - Bring-up uses current limit, staged population/cards, safe probes and known-good recovery paths.

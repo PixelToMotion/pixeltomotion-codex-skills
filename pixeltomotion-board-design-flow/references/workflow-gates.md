@@ -44,6 +44,8 @@ Capture:
 
 Turn adjectives into tests. "High speed" requires a rate and error criterion. "16-bit accurate" requires load, settling window, temperature, bandwidth, and error band.
 
+For development/debug carriers, complete [the assembled operating workflow](debug-carrier-operability.md) before placement. Power on/off, reset/recovery, rail and ground probing, accessible indicators and assembly ownership need an implementation or explicit scope disposition; do not discover these basic decisions only after routing converges.
+
 Exit only when unresolved requirements are tagged with impact and an owner.
 
 ## Phase 1 - architecture
@@ -81,6 +83,16 @@ Freeze complete orderable suffixes and capture:
 - board outline, holes, keepouts, coordinate system, tolerance chain, and 1:1/3D validation plan.
 
 Create deterministic checks for contact count, duplicate pins, missing P/N members, voltage-domain conflicts, mandatory grounds/power, and cross-board one-to-one mappings.
+
+### Part cost review
+
+1. Price the reference design at the intended **assembled** quantity before locking the footprint or MPN. Group fitted positions by purchasable part and exclude DNPs. Rank the lines by batch spend. Investigate expensive individual parts, repeated parts that add up, and large premiums over comparable parts. Spend the search effort where a selection could change the order total.
+2. For each significant cost driver, look for a lower-cost, orderable alternative at the intended assembler. Compare complete MPN and assembly part number, dated unit price at the actual quantity, stock and lead time. At JLC use the matching quotation for the intended region and service. Catalogue or foreign-currency prices are estimates until the order confirms them. If keeping the original, state which performance constraint, unavailable stock or small net saving supports that decision.
+3. Calculate each option at its own billable quantity, including placement loss, MOQ and order multiples. Add only fees that actually change, such as a new feeder setup, special sourcing or freight. A fee shared by several lines counts once. Show material subtotal, incremental fees, and **original batch cost minus alternative batch cost**. Mark missing fees or stock as pending.
+4. Qualify a drop-in against the actual PCB lands and assembly envelope using manufacturer drawings. For a buck inductor, check pad spacing and height, inductance under DC bias, tolerance and regulator limits, peak current against saturation at the stated inductance drop, RMS current and temperature rise, and DCR/loss. Evaluate each rail when a part is reused. A lower-priced candidate with missing evidence stays a candidate. Keep the approved population until the change is authorized.
+5. In the existing review or quote, give one row per significant choice with references, fitted pieces per board and per batch, original and candidate MPN/assembler codes, quote source/date/currency, cost difference and disposition. Recheck when the assembler substitutes a part, the quote changes materially or the build quantity changes.
+
+**Worked example.** A two-board prototype used the same power inductor at L1–L4. The original JLC screen showed C6616463 (XGL4030-222MEC) at CNY 94.68 each. Four per board gives CNY 378.72 per board and eight gives CNY 757.44 in batch material alone. That line warrants a drop-in search before ordering. Use a fresh quote for the candidate to calculate savings.
 
 ## Phase 4 - electrical construction package
 
@@ -138,13 +150,30 @@ Archive:
 - schematic/PCB revisions and clean or dispositioned ERC/DRC;
 - generated netlist/interface-check results;
 - Gerber/ODB++, drills, fabrication/assembly drawings, stack notes, impedance table, coupon request;
-- BOM with approved substitutes, lifecycle and availability;
+- BOM with approved substitutes, lifecycle, availability and the [part-cost review](#part-cost-review) reconciled to the assembler's final quote;
 - centroid/CPL and polarity/Pin 1 assembly review;
 - 1:1 connector overlay, 3D envelope, mating-sample plan;
 - all-layer filled-copper microgap/neck dispositions and mounting fastener envelope evidence;
 - when factory CAM changes are received, sent-versus-production alignment and independent original-netlist pad/barrel connectivity comparison, with compensation distinguished from circuit changes;
 - SI/PI/thermal analyses required by project risk;
 - signed release checklist.
+
+### Fabrication fee review
+
+审每块板自己的版本、用途和报价。在布线前用标准叠层、铜厚和孔径试算，尽早发现会触发整单加价的设计选择。下单前用最终 Gerber、钻孔、装配面和工厂报价复核。已冻结或已投板的设计，需改 PCB 才能省的钱单列为下版机会。
+
+| 订单项目 | 选择较低价档前要核对什么 |
+| --- | --- |
+| 指定叠层、阻抗管控、测试报告 | 分清实物叠层、承诺的阻抗公差、是否交付测试报告。按高速网络核对参考层、介质厚度、成品铜厚、实际线宽/线距和允许偏差。若同一叠层的免费公差已满足接口和验收要求，选免费档。若只验证了标称阻抗，把公差余量列为待核。 |
+| 板厚、板材、内外层铜厚 | 分层核对载流、压降、温升、细线间距、阻抗和连接器适配。改铜厚后重新检查受影响的电源路径和高速线，同时核对报价器联动更换的叠层。 |
+| 焊盘表面处理、沉金厚度 | 比较本单可做的 OSP、无铅喷锡、沉金及金厚选项。按最细间距器件的焊盘平整度、双面回流次数、储存/返修条件和装配厂要求选择。金手指耐磨镀层按插拔寿命另核。 |
+| 阻焊、过孔处理、三防涂覆 | 先辨认“镀膜”对应的订单行。阻焊开窗看 Gerber，过孔盖油、树脂填孔和电镀盖帽看孔与焊盘/钢网的相对位置及吸锡风险；三防漆看湿气、污染和使用环境，并核对连接器和探点的避涂范围。每项分别报价。 |
+| 最小孔径/外径、特殊孔 | 从最终钻孔和铜层找出触发档位的孔、外径和焊环，区分 PTH/NPTH，核对工厂对孔径的定义。若现板确有超出便宜档能力的孔，保留费项并指出位置。若需改过孔或 BGA 逃线，将下一版的节省与本单分开。 |
+| SMT 与附加服务 | 按封装、装配面、交付环境和验收要求评估特殊钢网、氮气、额外 X-Ray、付费报告、加急等，先核实标准服务包含什么。打样用不到的附加项默认跳过。 |
+
+在现有报价复核中，每行列出工艺、页面已选档 → 建议档、整单差价、具体板上依据，以及“保留 / 可省 / 待核”。分别记录裸板数量和实贴数量。用同一批量、币种和交期重报价，比对完整配置的总价；联动或共用费用只计一次。示例中的 ¥200 阻抗、¥104 孔径、¥106 表面处理属于历史报价，只有逐项符合本版约束且组合重报价后才能计入可省金额。缺少报价就标待报价，缺少关键工程依据就指出要核哪一处。
+
+核对订单能力可查[嘉立创工艺能力](https://www.jlc.com/portal/vtechnology.html)和[阻抗设计说明](https://www.jlc.com/portal/server_guide_38565.html)，价格以对应地区本单报价为准。
 
 ## Phase 8 - bring-up and validation
 

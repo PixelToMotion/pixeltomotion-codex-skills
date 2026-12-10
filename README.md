@@ -20,10 +20,12 @@ GitHub 保存可复用的工具与 skills，公众号记录项目如何一步步
 
 | Skill | 用途 | 入口 |
 | --- | --- | --- |
-| `pixeltomotion-board-design-flow` | FPGA、SoC、混合信号板、核心板、底板及子卡的需求梳理、参考复用、引脚与电源设计、原理图实现、PCB 布局布线收敛、制造准备和首板调试 | [SKILL.md](pixeltomotion-board-design-flow/SKILL.md) |
+| `pixeltomotion-board-design-flow` | FPGA/SoC板卡设计、PCB与制造，以及Vivado/Vitis安装、独立Linux环境、首板测试工程和工程教程 | [SKILL.md](pixeltomotion-board-design-flow/SKILL.md) |
 | `pixeltomotion-kicad-schematic-readability` | 整理已有 KiCad 原理图的符号、连线、分页和文字，并比较修改前后的逐 Pin 连接与元数据 | [SKILL.md](pixeltomotion-kicad-schematic-readability/SKILL.md) |
 
 主流程在需要美化原理图时调用独立的可读性技能；只做原理图整理时，可以直接使用后者。主流程说明以英文为主，可读性技能说明以中文为主。
+
+软件与首板调试分支包括[FPGA工具链安装](pixeltomotion-board-design-flow/references/fpga-toolchain-setup.md)、[独立Linux与SD启动](pixeltomotion-board-design-flow/references/embedded-linux-bringup.md)、[测试工程实现](pixeltomotion-board-design-flow/references/fpga-test-projects.md)和[工程教程写法](pixeltomotion-board-design-flow/references/engineering-tutorials.md)。覆盖本机安装检查、XSA/FSBL/U-Boot/DTS/Buildroot、LED/OCM/DDR/SD/DMA/ADC测试及DDR/LVDS/BITSLIP原理说明；按任务读取对应分支，不因软件任务重新启动PCB审查。具体版本、板卡引脚、延时和实板结果仍来自目标项目。
 
 主流程还包含[铜皮 DFM、安装孔与紧固件禁布、工厂 CAM 核对](pixeltomotion-board-design-flow/references/copper-dfm-and-mounting-keepouts.md)：检查实际铺铜中的微缝、细铜与窄颈，分别核对孔壁间距和螺钉/垫片/垫柱接触范围，并对照原始网络检查生产文件中的连接变化。文中的数值示例不作为其他项目的默认制造规则。
 
@@ -42,6 +44,10 @@ pixeltomotion-codex-skills/
 │   ├── references/
 │   │   ├── ai-complex-board-playbook.md
 │   │   ├── debug-carrier-operability.md
+│   │   ├── fpga-toolchain-setup.md
+│   │   ├── embedded-linux-bringup.md
+│   │   ├── fpga-test-projects.md
+│   │   ├── engineering-tutorials.md
 │   │   ├── pcb-layout-routing-convergence.md
 │   │   ├── copper-dfm-and-mounting-keepouts.md
 │   │   ├── workflow-gates.md
@@ -118,6 +124,15 @@ Copy-Item -Recurse ./pixeltomotion-kicad-schematic-readability $skillDir
 使用 $pixeltomotion-kicad-schematic-readability 优化这份 KiCad 原理图。
 保留电路、位号、值、封装、DNP 和 PCB 关联，改善符号、直接连线与分页，
 交付可编辑工程、原生 PDF、修改前后网表比较和逐页检查结果。
+```
+
+建立开发环境、测试工程和教程：
+
+```text
+使用 $pixeltomotion-board-design-flow 检查并配置本机Vivado/Vitis和这块Zynq板的Linux开发环境。
+沿用独立U-Boot、DTS和Buildroot路线，按本板真实参数建立首板测试工程。
+每个工程写构建、运行、验收说明，详细解释DDR参数和需要的LVDS/训练原理；
+分别记录主机编译、原生实现/时序、仿真和实板验证，保留未关闭问题。
 ```
 
 提供当前根工程、项目库与规则、已批准的设计边界和输出目录。已有项目时优先沿用其文件结构和受控数据，不必重新初始化工程。

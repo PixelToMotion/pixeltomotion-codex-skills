@@ -1,6 +1,6 @@
 # PixelToMotion Codex Skills
 
-面向复杂电路板开发的两个 Codex skill：一个推进板级工程，一个专注 KiCad 原理图可读性。两者分目录维护，可单独安装，也可配合使用。
+面向板级开发、原理图和代码可读性的 Codex skills，分目录维护，可单独安装，也可配合使用。
 
 这些技能提供工程方法、检查清单和辅助脚本。它们不包含具体产品的原理图、PCB、器件库、商业 EDA 软件或已验证硬件设计。
 
@@ -172,3 +172,7 @@ python pixeltomotion-kicad-schematic-readability/scripts/compare_netlists.py bef
 - 区分结构检查、原生 ERC/DRC、计算、仿真和实测。脚本通过、零未连接或制造资料齐备，各自只证明其检查覆盖的范围。
 - 技能中的经验来自工程实践总结，尚无对应首板实测性能背书；具体项目仍需自己的制造、装配和硬件验证。
 - 修改技能时同步检查入口、引用文件、脚本参数和界面元数据。分享时保留完整目录，排除缓存、凭证及私有项目资料。
+
+## 代码可读性
+
+[pixeltomotion-code-readability](pixeltomotion-code-readability/SKILL.md) 统一自有仓库的个人文件头、Python/C 可读性和生成代码规范，并提供只读的缺失与重复文件头检查。

@@ -114,7 +114,7 @@ def code_file(path):
 def repositories(workspace):
     parent = workspace.parent
     candidates = list(parent.iterdir())
-    hardware = parent / 'hardware'
+    hardware = parent / 'pixeltomotion_hardware'
     if hardware.is_dir() and not hardware.is_symlink():
         candidates.extend(hardware.iterdir())
 

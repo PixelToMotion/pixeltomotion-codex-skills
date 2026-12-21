@@ -42,7 +42,7 @@ Resolve `scripts/audit_headers.py` relative to this skill's `SKILL.md`. When ins
 python3 "$HOME/.agents/skills/pixeltomotion-code-readability/scripts/audit_headers.py" --repo .
 ```
 
-For a cross-project audit, run the following from the PixelToMotion workspace root. This includes sibling repositories and independent board repositories in the sibling `hardware/` directory.
+For a cross-project audit, run the following from the PixelToMotion workspace root. This includes sibling repositories and independent board repositories in the sibling `pixeltomotion_hardware/` directory.
 
 ```sh
 python3 skills/pixeltomotion-code-readability/scripts/audit_headers.py --workspace . --report build/header_audit.json

@@ -36,7 +36,13 @@ For subsequent development, apply headers and formatting in the owning generator
 
 The separately installed python-code-style skill comes from https://github.com/wshobson/agents/tree/main/plugins/python-development/skills/python-code-style. The readable-cpp skill comes from https://github.com/crazyguitar/cppcheatsheet/tree/master/skills/readable-cpp. These provide naming, structure and formatter guidance. This project's chosen widths, runtime, fixed numeric interfaces and header are authoritative. Their optional modernization, argument-count and depth recommendations do not authorize semantic or API changes during formatting.
 
-Run the read-only header audit from the workspace to discover every owned sibling repository.
+Resolve `scripts/audit_headers.py` relative to this skill's `SKILL.md`. When installed in the user skill directory, run this from a single repository root.
+
+```sh
+python3 "$HOME/.agents/skills/pixeltomotion-code-readability/scripts/audit_headers.py" --repo .
+```
+
+For a cross-project audit, run the following from the PixelToMotion workspace root. This includes sibling repositories and independent board repositories in the sibling `hardware/` directory.
 
 ```sh
 python3 skills/pixeltomotion-code-readability/scripts/audit_headers.py --workspace . --report build/header_audit.json

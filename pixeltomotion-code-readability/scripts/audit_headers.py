@@ -112,8 +112,14 @@ def code_file(path):
 
 
 def repositories(workspace):
-    for path in sorted(workspace.parent.iterdir()):
-        if not path.is_dir() or not (path / '.git').exists():
+    parent = workspace.parent
+    candidates = list(parent.iterdir())
+    hardware = parent / 'hardware'
+    if hardware.is_dir() and not hardware.is_symlink():
+        candidates.extend(hardware.iterdir())
+
+    for path in sorted(candidates):
+        if path.is_symlink() or not (path / '.git').exists():
             continue
         result = subprocess.run(
             ['git', '-C', str(path), 'remote', 'get-url', 'origin'],

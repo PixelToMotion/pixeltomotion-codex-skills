@@ -15,11 +15,15 @@ Before the first load/save of a new copy, place approved `.kicad_pro` and `.kica
 - Same-net multiple zones may be intentional. Review net/layer, priority, boundaries, keepouts, thermal settings and actual filled polygons before modifying any zone. Never enforce “one zone per net/layer” by deleting extras.
 - Check refilled copper for same-net microgaps, slivers and narrow necks, and reserve complete screw/washer/standoff envelopes around mounting holes before routing. Drill-only clearance and a hole-only footprint are insufficient; use [copper-dfm-and-mounting-keepouts.md](copper-dfm-and-mounting-keepouts.md) for classification, keepout construction and project-specific examples.
 - Ground/power unconnected groups are real electrical work. Refill may reveal islands or displaced Pad connections; neither plane net names nor a large polygon prove closure.
+- Enumerate protected high-speed nets from controlled interface endpoints and actual Pad maps, then assert coverage for every interface. A name-prefix regex alone can silently omit a differently named Ethernet, camera or SD group. When matching is frozen, verify exact track/arc/via and endpoint geometry before accepting low-speed ECOs.
+- A low-speed trace can pass DRC while cutting the reference plane of an unchanged matched signal. Compare old/new actual refilled ground under both the protected centerline and finite-width copper, and review nearby return vias. Fix the interfering low-speed route; do not alter frozen matching to make room. A 3W proximity screen is not a substitute for actual reference copper or SI qualification.
 - Plan dense-BGA fanout, memory, differential/clock routes, power/return topology and via access before general routing. Move only authorized objects; do not use force-directed placement over a preserved reference module.
 
 ## Select a routing strategy
 
 Prefer constrained native edits and functional batches on an existing dense board. Define endpoints, permitted layers/widths/vias, keepouts, timing and reference needs before routing. Preserve proven copper outside the batch. Blind/buried/filled/capped via availability comes from the actual fabrication order, never from layer count alone.
+
+For parallel branches, freeze the source and its exact ADD/RET/MOD manifest together before declaring a patch ready. Check that every manifest UUID exists in the sealed source, publish the manifest atomically, and validate the combined board. A previously generated manifest can become stale after a final endpoint repair even if the source was subsequently frozen.
 
 Use an external autorouter only where it can preserve the required material and constraints. Start with a bounded pilot on a disposable copy and explicit stop conditions (no useful progress, repeated failure or resource ceiling). Inspect resulting geometry and connectivity rather than spending more passes indefinitely. Route with the authorized method when the remaining problem is geometric; do not ask the user to choose every implementation detail.
 

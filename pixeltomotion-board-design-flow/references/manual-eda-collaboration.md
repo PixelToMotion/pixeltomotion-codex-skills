@@ -108,15 +108,10 @@ Save evidence in a controlled `review_input/` directory and update the page rele
 
 ## PCB collaboration
 
-Allow early PCB work in layers:
+Follow the [five mandatory steps](../SKILL.md#硬件研发顺序与-pcb-授权) for manual and automated work alike. Confirm architecture and interfaces, then select parts and review schematics. Collect PCB inputs in writing. A legacy `FROZEN_FOR_PRELAYOUT` label or placeholder stack cannot substitute for the user's confirmed inputs and explicit permission to lay out the board. Preserve existing drafts until then.
 
-- `FROZEN_FOR_PRELAYOUT`: board outline, holes, exact connector coordinates, component zones, provisional stack placeholders.
-- placement release: reviewed schematic interfaces and exact footprints.
-- routing release: exact fabricator stack/impedance, constraints, escape and return strategy, power-current sign-off.
-- fabrication release: DRC/DFM/netlist/mechanical/BOM/manufacturing evidence closed.
-
-Tell the user exactly which regions may proceed and which must remain as occupancy placeholders.
+Submit placement for review. Wait for a passing result before routing, trial fanout, copper fills or manufacturing verification. Keep fabrication release separate.
 
 ## EDA automation authorization
 
-Respect the current project authorization, including earlier approvals that remain applicable. A request to implement or converge a board permits necessary ordinary EDA operations within that scope; do not ask for every tool or edit. Preserve user-owned files and active manual work. Confirm only an unapproved controlled/destructive change or missing consequential decision; continue independent work while that decision is open.
+Use existing approvals only for the board, inputs and phase they cover. Automation has the same limits as manual work. Preserve user-owned files and active manual work. Continue independent interface and schematic work while awaiting PCB decisions.

@@ -5,6 +5,26 @@ description: Develop, continue, or audit complex FPGA, SoC, mixed-signal, carrie
 
 # PixelToMotion 复杂电路板 AI 开发流程
 
+## 硬件研发顺序与 PCB 授权
+
+每块自研板的新设计、改版和接续工作均按以下顺序执行。逐板核对适用版本，在现有项目记录中注明用户确认、许可和评审结论的出处。
+
+1. **确认系统架构与接口。** 核对板卡分工、跨板引脚、方向、电平、供电、时钟、复位及安全状态。
+2. **完成器件选型、原理图设计与评审。** 核对器件和封装、网表、ERC 及跨板接口，记录未决项。
+3. **由用户本人确认 PCB 设计输入。** 以下四组均须确认，缺项列为待确认，不能自行选用默认值。
+   - 板卡尺寸、外形、安装孔和机械限制。
+   - 层数、叠层、板材、板厚及铜厚。
+   - 板厂及加工工艺、最小线宽线距、孔径。
+   - 阻抗要求、布局约束及成本目标。
+4. **获得用户明确许可后才可开始或恢复 PCB 布局。** 确认参数不等于许可布局。布局完成后提交评审，记录对应版本和结论。
+5. **布局评审通过后才可布线和制造验证。** 试布、扇出、铺铜、自动布线及制板文件生成同样受限。投板、下单仍需另行授权。
+
+此前的笼统授权、历史交接提示、既有草案和工具检查通过均不能替代上述确认、许可或评审。规则同样适用于临时副本、其他工作树、脚本和自动流程。输入改变或授权撤回时暂停受影响的工作，保留草案和验证记录，核对变更后的确认与许可范围。
+
+未获布局许可时，不创建或改动板框、安装孔、器件位置、铜层或走线，不将原理图变更同步到 PCB。可以只读核查草案、记录图板差异、整理候选参数，并继续系统接口和原理图工作。
+
+## Deliverables within the approved phase
+
 Deliver the next usable engineering artifact and its evidence, within the user's requested scope. This skill supports AI implementation as well as human drawing: editable EDA for board work, and reproducible sources/builds/documentation for FPGA software work. A plan or clean parser result alone is not an implementation.
 
 ## Establish scope and current truth
@@ -12,7 +32,7 @@ Deliver the next usable engineering artifact and its evidence, within the user's
 1. Read project instructions, the current-state/risk/next-action sections of the handoff, and any active-design pointer such as `CURRENT_DESIGN.json`. Then open the board and controlled sources needed for this task. Do not mechanically load the entire project history.
 2. Identify the active revision, source schematic/PCB, project rules, libraries, current interface maps, latest native checkpoint, and which outputs are stale. Resolve conflicting pointers before editing affected objects. Read-only archaeology may explain an old decision; it does not make an archived board current.
 3. Count **required functions**, **physical bindings**, **connected spare/reserved resources**, and **unconnected pad groups** separately. Recompute from current rows rather than copying a historical headline. Count a powered bank and its downstream loads together.
-4. Record the current authorization envelope: fixed core geometry/modules, movable parts, permitted routing/footprint changes, frozen electrical interfaces, process limits, and intended prototype or production acceptance. Reuse existing authorization. A request to implement or converge a board authorizes ordinary necessary EDA work within that envelope; do not demand new permission for every CLI invocation or routine placement choice.
+4. Verify the current board, approved inputs, explicit layout permission and layout review against the sequence above. Reuse documented decisions that still apply. Perform routine operations only within the permitted phase. A general implementation request cannot open the next phase.
 5. Preserve working originals and make reviewable copies/diffs. Ask only for missing decisions that materially affect the design or a controlled change outside authorization. Unknown pin identity, unsafe voltage, ambiguous mating, or conflicting ratings stop that affected decision; continue independent work.
 
 `FROZEN` means approved revision input, not electrically proven. `VALIDATED` must name scope and method: source check, native EDA, calculation, simulation, or measurement. Keep `OPEN/PROVISIONAL`, accepted prototype risks, and production release separate. No built board means no measured hardware claims.
@@ -48,7 +68,7 @@ Deliver the next usable engineering artifact and its evidence, within the user's
 4. **Pins and interfaces.** Build physical ball/pad/contact rows covering signal, power, ground, reference, strap, NC/DNU and spare resources. Check exact device/package databases, P/N, clock capability, banks, voltage, direction, power-off state and cross-board mating. Resource feasibility or generated XDC is not a vendor implementation pass. Do not repurpose an unused-looking pin without checking its ownership and attached load.
 5. **Power, clocks and reset.** Close worst-case load and startup budgets, sequence/fault truth tables, straps, PG/EN/reset ownership, clock accuracy/jitter and no-backpower paths. Exact programmed oscillators require the complete order code/configuration. Ordinary R/C/L can remain controlled by value/rating/tolerance/package where project policy allows; do not overselect brands, but preserve required dielectric and effective capacitance.
 6. **Schematic implementation.** Implement with the authorized native tools or controlled generation path. Provide editable sources, native PDF, BOM, netlist, ERC and source/revision record. Compare actual exported physical pins, values, footprints and population to controlled tables. Check electrical-type coverage; all-bidirectional symbols can hide driver conflicts behind ERC zero. Release only reviewed interfaces into dependent routing.
-7. **PCB construction.** Copy approved project/rule files before loading a new PCB copy. Respect fixed modules and approved geometry while moving permitted peripherals and routing functional batches. Track exact added/retired copper, poses and pad changes. Preserve old pad connectivity and protected material; a new signal route that splits an old plane has not improved the board. Plan high-speed escapes/return paths before general routing. Before routing near mounting holes, reserve the actual screw/washer/standoff contact envelope separately from drill clearance; solder mask and a hole-only footprint are insufficient mechanical protection.
+7. **PCB construction.** Follow [Phase 6](references/workflow-gates.md#phase-6---pcb-prelayout-and-routing). After input confirmation and explicit layout permission, load approved rules, respect fixed modules and place components. Reserve screw, washer and standoff envelopes separately from drill clearance. Stop for layout review. Only after it passes, route in functional batches with high-speed escapes and return paths planned first. Track copper, pose and pad changes and preserve existing connectivity and reference planes.
 8. **Review and converge.** At meaningful interface/block/merge checkpoints, refill and run native checks under verified rules, compare schematic/PCB physical identity, classify findings and remaining pad groups, and resolve batch regressions. For an FPGA/SoC carrier, review both boards' actual paths, pin/bank domains, power ownership and boot/mode settings; apply [the joint-review workflow](references/kicad-happy-system-review.md). Zero unconnected, zero copper DRC, all DRC dispositions, nominal timing, impedance and hardware function are different claims. Close a repaired issue against the repaired version rather than carrying an old blocker forward.
 9. **Manufacturing and procurement.** Produce revision-matched Gerber/ODB++ as supported, drills, job/IPC/netlist, stack/process notes, BOM/CPL, assembly/Pin 1/DNP drawings, and audit the actual archive contents. Inspect refilled copper and exported Gerbers for microgaps, slivers and narrow necks; distinguish intended same-net connections from required isolation before filling or removing copper. Review factory order stackup, substitutions, package units, supply and orientation. When factory CAM changes arrive, compare them to the sent originals and original netlist rather than accepting screenshots as electrical equivalence. Prepare reviewable files before any required final approval; sending orders/messages/payment needs its own authorization.
 10. **First board.** Use a staged current-limited bring-up plan tied to requirements: resistance, rails/ramp/reference/reset, boot/recovery, memory/storage, interfaces, analog and simultaneous operation. Implement prerequisites at the point they are needed: a DDR reference wait must happen before DDR initialization/training, including JTAG paths. Use the software references above when setup or test implementation is requested; do not restart EDA or change frozen interfaces to make a software example fit. Deliver each requested test with its build/run/acceptance explanation. Record instruments, firmware, conditions and raw data; calculations or replay never become measurements.

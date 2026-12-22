@@ -65,7 +65,30 @@ def main() -> int:
     )
     write_text(
         root / "AGENTS.md",
-        "# Agent Instructions\n\nRead `PROJECT_HANDOFF.md` first. Honor the user's authorized engineering scope, including applicable prior approvals. Use AI-assisted EDA or manual collaboration as requested; preserve existing work. Stop affected decisions on unknown pin identity, unsafe voltage, ambiguous mating or conflicting limits; continue independent work. Controlled changes outside authorization require approval. Update authoritative sources and validate functional batches at meaningful checkpoints; table checks are not native EDA or measured hardware evidence.\n",
+        """# Agent Instructions
+
+Read `PROJECT_HANDOFF.md` and apply `pixeltomotion-board-design-flow` per board.
+Preserve existing work in both automated and manual EDA workflows.
+Stop affected decisions on unknown pins, unsafe voltages, ambiguous mating
+or conflicting limits. Continue independent work within the approved phase.
+Keep sources current and distinguish table checks, native EDA and measurements.
+Controlled changes outside the approved scope require user authorization.
+
+## 硬件研发顺序与 PCB 授权
+
+1. 确认系统架构与接口。
+2. 完成器件选型、原理图设计与评审。
+3. 由用户本人逐板确认以下全部 PCB 设计输入。
+   - 板卡尺寸、外形、安装孔和机械限制。
+   - 层数、叠层、板材、板厚及铜厚。
+   - 板厂及加工工艺、最小线宽线距、孔径。
+   - 阻抗要求、布局约束及成本目标。
+4. 获得用户明确许可后才可开始或恢复 PCB 布局。确认参数不等于许可布局。
+5. 布局评审通过后才可布线和制造验证，包括试布、铺铜与制板文件生成。
+
+记录适用版本、用户确认、许可及评审结论的依据。不得用默认值、已有草案或笼统授权跳过步骤。
+缺少确认或许可时保留草案，不改板、不从原理图同步到 PCB，继续原理图与系统接口工作。
+""",
     )
     write_text(
         root / "DESIGN_REQUIREMENTS_AND_COMPLIANCE.md",

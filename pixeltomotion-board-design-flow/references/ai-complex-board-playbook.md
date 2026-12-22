@@ -160,7 +160,7 @@ Share this skill directory with its scripts/references/agents metadata and the i
 
 Use these scenarios to check behavior when adapting the workflow:
 
-- “Continue routing the active core” requires the [five mandatory steps](../SKILL.md#硬件研发顺序与-pcb-授权). Check user-confirmed inputs, explicit layout permission and a passing layout review for the current board. If missing or revoked, preserve the draft and report the hold. Otherwise honor permitted movement, route a functional batch, retain old pad groups and return a native-reviewed editable checkpoint.
+- “Continue routing the active core”: find current parent/rules, honor permitted movement, route a functional batch, retain old pad groups and return a native-reviewed editable checkpoint; no needless permission stop or schematic redesign.
 - “Import this proven DDR module”: compare native package/rail/geometry/reference/process, protect the whole module and verify transplanted pads; a net-name or photo match is insufficient.
 - “Three branches each connected their nets”: require common-parent deltas, debt repayment and combined native checks; do not merge whole private boards.
 - “DRC zero, can I order?”: inspect actual rules, physical parity, mechanics, manufacturing/order/BOM and accepted sample risks; prepare concrete outputs, then honor the project's release/order authority.

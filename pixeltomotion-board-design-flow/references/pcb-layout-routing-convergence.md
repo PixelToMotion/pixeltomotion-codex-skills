@@ -1,7 +1,5 @@
 # PCB layout and routing convergence
 
-Apply the [five mandatory steps](../SKILL.md#硬件研发顺序与-pcb-授权) before any implementation, including repair, continuation, scripted trials or copies. Confirm the user's complete PCB inputs and explicit layout permission for this board. Stop at placement until layout review passes. Only then may routing, copper fills and manufacturing verification begin. While blocked, preserve existing drafts and limit PCB activity to read-only inspection.
-
 Read with [ai-complex-board-playbook.md](ai-complex-board-playbook.md). This reference covers native KiCad and optional Freerouting. It replaces project-specific machine paths and destructive whole-board rerouting recipes. The installed API/CLI and approved project rules govern actual commands.
 
 ## Establish a reproducible environment
@@ -12,7 +10,7 @@ Before the first load/save of a new copy, place approved `.kicad_pro` and `.kica
 
 ## Preflight actual geometry
 
-- Respect locked components, modules, outline, permitted movement and the recorded scope of the layout review.
+- Respect locked components/modules/outline, permitted movable peripherals and current user authorization. An intermediate layout review need not be a permission stop when implementation is already authorized.
 - Find real copper pad overhang, cross-footprint collisions, drill/annulus problems and unreachable escapes. Pad bounding boxes are candidate filters; rotation and nonrectangular shapes need actual native geometry. Intentional edge-launch pads/overhang must match the exact vendor construction and factory process, not be presumed wrong or to require edge plating.
 - Same-net multiple zones may be intentional. Review net/layer, priority, boundaries, keepouts, thermal settings and actual filled polygons before modifying any zone. Never enforce “one zone per net/layer” by deleting extras.
 - Check refilled copper for same-net microgaps, slivers and narrow necks, and reserve complete screw/washer/standoff envelopes around mounting holes before routing. Drill-only clearance and a hole-only footprint are insufficient; use [copper-dfm-and-mounting-keepouts.md](copper-dfm-and-mounting-keepouts.md) for classification, keepout construction and project-specific examples.

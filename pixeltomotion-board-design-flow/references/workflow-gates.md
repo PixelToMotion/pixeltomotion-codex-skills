@@ -16,7 +16,7 @@
 
 ## Phase model
 
-Track each board separately under the [five mandatory steps](../SKILL.md#硬件研发顺序与-pcb-授权). Phases 0–1 establish the system and confirm interface ownership. Phases 2–5 cover part selection, detailed interfaces and schematic review. Phase 6 separates user confirmation of PCB inputs, explicit layout permission, and passing layout review before routing and manufacturing verification.
+Track each board separately. A multi-board project may have the core at schematic drawing, carrier at architecture, and a daughtercard at requirements. Do not collapse these into one project-wide word such as "done."
 
 | Phase | Minimum output | Exit evidence |
 |---|---|---|
@@ -26,7 +26,7 @@ Track each board separately under the [five mandatory steps](../SKILL.md#硬件�
 | 3 Parts/interfaces | BOM candidates, pin resources, connector contracts, mechanics | Complete order codes and checked maps |
 | 4 Construction package | Sheet manifest, pin tables, power calculations, checklists | `FROZEN_FOR_DRAWING` evidence |
 | 5 Schematic release | PDFs, netlists, BOM, ERC, pin/footprint audit | All sheet Gates closed |
-| 6 PCB | Confirmed inputs, explicit layout permission, placement review, then routing and verification | Board-specific approval evidence, passing layout review, DRC/DFM and interface reports |
+| 6 PCB | Stackup, constraints, placement, routes, PI/thermal/mechanical review | DRC/DFM and interface reports |
 | 7 Fabrication | Gerber/ODB++, drill, IPC/netlist, assembly, BOM, CPL | Signed fabrication Gate |
 | 8 Bring-up | Test plan, measurements, issues, acceptance results | Requirement-by-requirement validation |
 
@@ -58,7 +58,7 @@ Produce:
 - power-tree ownership and worst-case source allocation;
 - reset, boot, update, recovery, and controlled shutdown ownership;
 - safety architecture independent of software where required;
-- documented mechanical requirements and candidate dimensions for discussion only.
+- initial board dimensions and connector zones.
 
 Reject architectures that only "fit pins" but cannot meet bandwidth, power, return-path, timing, thermal, or mechanical constraints.
 
@@ -105,7 +105,7 @@ For each board create:
 - clock/reset/default-state tables;
 - decoupling and termination strategy;
 - schematic checklist and explicit `HOLD-*` items;
-- list of PCB inputs for user confirmation, with unknowns left open and no physical layout.
+- PCB prelayout baseline.
 
 `FROZEN_FOR_DRAWING` requires enough information to draw without inventing an electrical decision. It may retain clearly marked fabrication holds such as final stackup, XPE, exact footprint binding, or prototype performance.
 
@@ -122,19 +122,21 @@ Release per sheet. Require:
 
 Review balls/pads, domains, P/N, directions, default states, cross-page spelling, NC/DNU, exposed pads, no-backpower, test points, and source-to-load series placement.
 
-Record the schematic review and unresolved items. Sheet approval alone cannot authorize layout or routing. Keep existing PCB drafts unchanged and document schematic differences until the applicable approvals are in place.
+Release the affected interface into dependent routing when its electrical identity and required sheets pass; independent reviewed regions can proceed. An existing authorized PCB task need not repeat completed schematic Gates without a concrete conflict.
 
 ## Phase 6 - PCB prelayout and routing
 
-1. **Confirm inputs with the user.** Present all four groups in [step 3](../SKILL.md#硬件研发顺序与-pcb-授权) for the specific board and revision. Record confirmed values and sources. Obtain applicable dielectric data, Dk/Df, impedance structures, via options, surface finish and assembly limits. Keep proposals in documentation only.
-2. **Check explicit user permission to begin or resume layout.** If any input or permission is missing, preserve drafts and continue upstream work. Do not start a trial layout, including on a copy.
-3. **Place within the approved scope.** Lock outline, connector and hole coordinates, mating views and keepouts. Reserve complete fastener contact and access envelopes. Place memory, clocks, references, switch-mode loops, analog front ends, high-speed connectors and protection.
-4. **Stop for layout review.** Check the placed revision against mechanical limits, mating, access, critical loops, isolation and feasible return paths. Record the review result and address findings. A missing, pending or failed review blocks routing and manufacturing verification, including fanout, trial routes, fills and CAM exports.
-5. **After layout review passes**, derive timing and length constraints from budgets and route return paths and reference transitions with signals.
+Progress in this order:
+
+1. Lock board outline, connector/hole coordinates, mating views, and keepouts. Reserve complete fastener contact/access envelopes separately from drill clearance before nearby routing; dimensions and margins must be explicit.
+2. Obtain exact order stackup, copper, dielectric, Dk/Df, impedance structures, minimum features, via options, surface finish, and assembly limits.
+3. Place critical topology: memory, clocks, references, switch-mode loops, analog front ends, high-speed connectors, and protection.
+4. Establish timing/length constraints from budgets, not aesthetic equality.
+5. Route return paths and reference transitions with signals.
 6. Review PDN, current density, copper neck-downs, thermal paths, crosstalk, ESD discharge paths, and test access.
 7. Run DRC, DFM, 3D/envelope, and exported-netlist comparison. Inspect actual filled copper and exported Gerbers for microgaps/slivers/necks; use [copper-dfm-and-mounting-keepouts.md](copper-dfm-and-mounting-keepouts.md) rather than treating zero unconnected or hole-only clearance as sufficient.
 
-Keep provisional widths in estimates only. If the stackup changes, pause affected work, recalculate and verify the user's updated inputs and permission before resuming. Review the affected placement again before routing. Preserve applicable mature reference modules and use actual project rules and native pad groups.
+Placeholder widths are allowed for space planning only. Recalculate after any stackup change. Preserve applicable mature reference modules instead of rebuilding them to an obsolete project baseline. Use the actual project rules and native pad groups; see the complex-board playbook for protected material and merge checks.
 
 ## Phase 7 - fabrication release
 
